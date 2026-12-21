@@ -169,4 +169,17 @@ class ChatBranchTest {
         assertFalse(plainParts.canSave("   "))
         assertTrue(plainParts.canSave("new text"))
     }
+
+    @Test fun editingTheBodyAndResendingPreserveUserNoteEvidence() {
+        val quotes = QuoteMessage.Quotes(QuoteMessage.From.Mika, listOf(
+            QuoteMessage.AnnotatedQuote("原文一", "不吃香菜"),
+            QuoteMessage.AnnotatedQuote("原文二", "不要辣"),
+        ))
+        val raw = QuoteMessage.compose(quotes, "继续")
+        val parts = EditableMessageParts.parse(raw)
+        assertEquals(raw, parts.compose(parts.words, parts.quote))
+        val saved = parts.compose("重试", parts.quote)
+        val resent = EditableMessageParts.parse(saved).withoutFiles()
+        assertEquals("不吃香菜\n不要辣\n重试", com.wangzan101.mika.core.agent.UserWords.saidToDesk(resent))
+    }
 }
