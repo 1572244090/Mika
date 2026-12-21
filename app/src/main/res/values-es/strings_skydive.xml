@@ -2,14 +2,14 @@
 <!-- ChatGPT Skydive 实时操控页 -->
 <resources>
     <string name="skydive_title">Skydive live control</string>
-    <string name="skydive_signin_title">Control the screen with ChatGPT Skydive</string>
-    <string name="skydive_signin_body">Sign in with your ChatGPT account (Plus or higher). Then say or type what you want, and it acts right on Mika\'s screen.</string>
+    <string name="skydive_signin_title">Let ChatGPT do it for you</string>
+    <string name="skydive_signin_body">Say a sentence and Skydive taps, swipes and types on this screen</string>
     <string name="skydive_signin_button">Sign in with ChatGPT</string>
     <string name="skydive_signin_running">Signing in in the browser…</string>
-    <string name="skydive_signin_note">Uses your ChatGPT quota. This is not an official OpenAI API for other apps and may stop working at any time.</string>
-    <string name="skydive_signin_failed">Sign-in didn\'t finish. Try again.</string>
+    <string name="skydive_signin_note">Not an official OpenAI API for third parties; it may stop working anytime</string>
+    <string name="skydive_signin_failed">Sign-in didn’t finish</string>
     <string name="skydive_noplan_title">This account can\'t use Skydive</string>
-    <string name="skydive_noplan_body">ChatGPT says this account\'s plan doesn\'t include Skydive. Try an account with Plus or higher.</string>
+    <string name="skydive_noplan_body">Its plan doesn’t include Skydive. Use an account on Plus or higher.</string>
     <string name="skydive_switch_account">Use another account</string>
     <string name="skydive_hint">Say or type something. Skydive acts right on this screen.</string>
     <string name="skydive_input">Tell Skydive what to do</string>
@@ -53,4 +53,13 @@
     <string name="skydive_teach_pause">Tap the button in the middle to pause. Paused uses no quota.</string>
     <string name="skydive_fullscreen">Full screen</string>
     <string name="skydive_exit_fullscreen">Exit full screen</string>
+    <string name="skydive_signin_say">Say it or type it</string>
+    <string name="skydive_signin_say_eg">“Open Maps and find a coffee shop nearby”</string>
+    <string name="skydive_signin_pause">Pause anytime; touch the screen to take over</string>
+    <string name="skydive_signin_pause_eg">No quota is used while paused</string>
+    <string name="skydive_signin_own">Uses your own ChatGPT account</string>
+    <string name="skydive_signin_own_eg">Plus plan or higher</string>
+    <string name="skydive_signin_retry">Try again</string>
+    <string name="skydive_entry">Use ChatGPT Skydive in Mika</string>
+    <string name="skydive_entry_new">New</string>
 </resources>

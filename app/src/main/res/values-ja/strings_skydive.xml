@@ -2,14 +2,14 @@
 <!-- ChatGPT Skydive 实时操控页 -->
 <resources>
     <string name="skydive_title">Skydive ライブ操作</string>
-    <string name="skydive_signin_title">ChatGPT Skydive で画面を操作</string>
-    <string name="skydive_signin_body">ChatGPT アカウント（Plus 以上）でログインすると、話すか入力するだけで Mika の画面を直接操作します。</string>
+    <string name="skydive_signin_title">ChatGPT に操作をまかせる</string>
+    <string name="skydive_signin_body">ひと言話すと、Skydive がこの画面でタップ・スワイプ・入力します</string>
     <string name="skydive_signin_button">ChatGPT でログイン</string>
     <string name="skydive_signin_running">ブラウザでログイン中…</string>
-    <string name="skydive_signin_note">ChatGPT の利用枠を使います。他アプリ向けの OpenAI 公式 API ではないため、いつ使えなくなるかわかりません。</string>
-    <string name="skydive_signin_failed">ログインが完了しませんでした。もう一度お試しください。</string>
+    <string name="skydive_signin_note">OpenAI が第三者向けに公開した API ではないため、いつ使えなくなるかわかりません</string>
+    <string name="skydive_signin_failed">ログインが完了しませんでした</string>
     <string name="skydive_noplan_title">このアカウントでは Skydive を使えません</string>
-    <string name="skydive_noplan_body">このアカウントのプランには Skydive が含まれていません。Plus 以上のアカウントでお試しください。</string>
+    <string name="skydive_noplan_body">このプランには Skydive がありません。Plus 以上のアカウントを使ってください</string>
     <string name="skydive_switch_account">別のアカウントにする</string>
     <string name="skydive_hint">話すか入力すると、Skydive がこの画面で直接操作します</string>
     <string name="skydive_input">Skydive にやることを伝える</string>
@@ -53,4 +53,13 @@
     <string name="skydive_teach_pause">中央のボタンで一時停止できます。一時停止中は利用枠を使いません</string>
     <string name="skydive_fullscreen">全画面</string>
     <string name="skydive_exit_fullscreen">全画面を終了</string>
+    <string name="skydive_signin_say">話すか、入力する</string>
+    <string name="skydive_signin_say_eg">「地図を開いて近くのカフェを探して」</string>
+    <string name="skydive_signin_pause">いつでも一時停止、画面に触れれば交代</string>
+    <string name="skydive_signin_pause_eg">一時停止中は利用枠を使いません</string>
+    <string name="skydive_signin_own">あなたの ChatGPT アカウントを使います</string>
+    <string name="skydive_signin_own_eg">Plus 以上のプラン</string>
+    <string name="skydive_signin_retry">もう一度</string>
+    <string name="skydive_entry">Mika で ChatGPT の Skydive を使う</string>
+    <string name="skydive_entry_new">新着</string>
 </resources>

@@ -2,14 +2,14 @@
 <!-- ChatGPT Skydive 实时操控页 -->
 <resources>
     <string name="skydive_title">Skydive 即時操控</string>
-    <string name="skydive_signin_title">用 ChatGPT Skydive 操控螢幕</string>
-    <string name="skydive_signin_body">登入你的 ChatGPT 帳號（Plus 以上），之後說一句或打一句，它就在 Mika 的螢幕上直接動手。</string>
+    <string name="skydive_signin_title">讓 ChatGPT 替你動手</string>
+    <string name="skydive_signin_body">說一句，Skydive 就在這塊螢幕上點、滑、打字</string>
     <string name="skydive_signin_button">用 ChatGPT 登入</string>
     <string name="skydive_signin_running">正在瀏覽器裡登入…</string>
-    <string name="skydive_signin_note">用的是你的 ChatGPT 額度 · 不是 OpenAI 官方給第三方的介面，可能隨時失效</string>
-    <string name="skydive_signin_failed">登入沒完成，再試一次</string>
+    <string name="skydive_signin_note">不是 OpenAI 官方開放的介面，可能隨時失效</string>
+    <string name="skydive_signin_failed">登入沒完成</string>
     <string name="skydive_noplan_title">這個帳號用不了 Skydive</string>
-    <string name="skydive_noplan_body">ChatGPT 說這個帳號的方案沒有 Skydive。換一個有 Plus 或更高方案的帳號試試。</string>
+    <string name="skydive_noplan_body">它的方案裡沒有 Skydive，換一個 Plus 及以上的帳號</string>
     <string name="skydive_switch_account">換個帳號</string>
     <string name="skydive_hint">說一句或打一句，Skydive 直接在這塊螢幕上做</string>
     <string name="skydive_input">告訴 Skydive 做什麼</string>
@@ -53,4 +53,13 @@
     <string name="skydive_teach_pause">點中間的圓鈕可以暫停，暫停不耗額度</string>
     <string name="skydive_fullscreen">全螢幕</string>
     <string name="skydive_exit_fullscreen">結束全螢幕</string>
+    <string name="skydive_signin_say">說一句或打一句</string>
+    <string name="skydive_signin_say_eg">「打開地圖，找附近的咖啡店」</string>
+    <string name="skydive_signin_pause">隨時暫停，碰一下螢幕就換你來</string>
+    <string name="skydive_signin_pause_eg">暫停時不占你的額度</string>
+    <string name="skydive_signin_own">用你自己的 ChatGPT 帳號</string>
+    <string name="skydive_signin_own_eg">Plus 及以上方案</string>
+    <string name="skydive_signin_retry">再試一次</string>
+    <string name="skydive_entry">在 Mika 裡用 ChatGPT 的 Skydive</string>
+    <string name="skydive_entry_new">新</string>
 </resources>

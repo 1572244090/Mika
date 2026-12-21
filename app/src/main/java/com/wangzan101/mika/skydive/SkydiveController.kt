@@ -132,6 +132,14 @@ internal object SkydiveController {
         }
     }
 
+    /** 登录页上的「取消」:不等浏览器那边了,本机回调随协程一起关掉。 */
+    fun cancelSignIn() {
+        signingIn?.cancel()
+        signingIn = null
+        _problem.value = null
+        _phase.value = Phase.SignIn
+    }
+
     fun signOut(context: Context) {
         closeSession()
         SkydiveAccountStore.get(context).save(null)

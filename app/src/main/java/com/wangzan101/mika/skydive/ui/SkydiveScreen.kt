@@ -127,9 +127,7 @@ fun SkydiveScreen(onBack: () -> Unit) {
 
     Box(Modifier.fillMaxSize().background(c.bg).statusBarsPadding().navigationBarsPadding().imePadding()) {
         when (phase) {
-            Phase.SignIn, Phase.SigningIn -> SignIn(phase == Phase.SigningIn)
-            Phase.NoPlan -> Empty(stringResource(R.string.skydive_noplan_title), stringResource(R.string.skydive_noplan_body),
-                stringResource(R.string.skydive_switch_account)) { SkydiveController.signOut(context); SkydiveController.signIn(context) }
+            Phase.SignIn, Phase.SigningIn, Phase.NoPlan -> SkydiveSignInPage(busy = phase == Phase.SigningIn, noPlan = phase == Phase.NoPlan)
             Phase.NoPhone -> Empty(null, stringResource(R.string.skydive_no_phone), null) {}
             Phase.Unsupported -> Empty(null, stringResource(R.string.skydive_unsupported), null) {}
             Phase.Ended -> {
@@ -185,18 +183,6 @@ private fun Empty(title: String?, body: String, button: String?, note: String? =
             Text(it, style = MikaType.Hint, color = c.ink3, textAlign = TextAlign.Center)
         }
     }
-}
-
-@Composable
-private fun SignIn(busy: Boolean) {
-    val context = LocalContext.current
-    val problem by SkydiveController.problem.collectAsState()
-    Empty(
-        stringResource(R.string.skydive_signin_title),
-        problem ?: stringResource(R.string.skydive_signin_body),
-        stringResource(if (busy) R.string.skydive_signin_running else R.string.skydive_signin_button),
-        note = stringResource(R.string.skydive_signin_note), busy = busy,
-    ) { SkydiveController.signIn(context) }
 }
 
 /**

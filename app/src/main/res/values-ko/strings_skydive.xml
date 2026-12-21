@@ -2,14 +2,14 @@
 <!-- ChatGPT Skydive 实时操控页 -->
 <resources>
     <string name="skydive_title">Skydive 실시간 조작</string>
-    <string name="skydive_signin_title">ChatGPT Skydive로 화면 조작</string>
-    <string name="skydive_signin_body">ChatGPT 계정(Plus 이상)으로 로그인하면, 말하거나 입력하는 대로 Mika의 화면에서 바로 조작합니다.</string>
+    <string name="skydive_signin_title">ChatGPT에게 조작을 맡기세요</string>
+    <string name="skydive_signin_body">한마디 하면 Skydive가 이 화면에서 탭하고, 스와이프하고, 입력해요</string>
     <string name="skydive_signin_button">ChatGPT로 로그인</string>
     <string name="skydive_signin_running">브라우저에서 로그인 중…</string>
-    <string name="skydive_signin_note">ChatGPT 사용량을 씁니다. 다른 앱용 OpenAI 공식 API가 아니어서 언제든 작동하지 않을 수 있습니다.</string>
-    <string name="skydive_signin_failed">로그인이 끝나지 않았습니다. 다시 시도하세요.</string>
+    <string name="skydive_signin_note">OpenAI가 제3자에게 공개한 공식 API가 아니어서 언제든 중단될 수 있어요</string>
+    <string name="skydive_signin_failed">로그인이 끝나지 않았어요</string>
     <string name="skydive_noplan_title">이 계정은 Skydive를 쓸 수 없습니다</string>
-    <string name="skydive_noplan_body">ChatGPT에 따르면 이 계정의 요금제에는 Skydive가 없습니다. Plus 이상 계정으로 시도하세요.</string>
+    <string name="skydive_noplan_body">이 요금제에는 Skydive가 없어요. Plus 이상 계정을 사용하세요</string>
     <string name="skydive_switch_account">다른 계정 사용</string>
     <string name="skydive_hint">말하거나 입력하면 Skydive가 이 화면에서 바로 합니다</string>
     <string name="skydive_input">Skydive에게 할 일을 알려 주세요</string>
@@ -53,4 +53,13 @@
     <string name="skydive_teach_pause">가운데 버튼을 누르면 일시 정지돼요. 일시 정지 중에는 사용량을 쓰지 않아요</string>
     <string name="skydive_fullscreen">전체 화면</string>
     <string name="skydive_exit_fullscreen">전체 화면 종료</string>
+    <string name="skydive_signin_say">말하거나 입력하세요</string>
+    <string name="skydive_signin_say_eg">“지도를 열고 근처 카페를 찾아 줘”</string>
+    <string name="skydive_signin_pause">언제든 일시정지, 화면을 터치하면 직접 조작</string>
+    <string name="skydive_signin_pause_eg">일시정지 중에는 사용량이 들지 않아요</string>
+    <string name="skydive_signin_own">내 ChatGPT 계정을 사용해요</string>
+    <string name="skydive_signin_own_eg">Plus 이상 요금제</string>
+    <string name="skydive_signin_retry">다시 시도</string>
+    <string name="skydive_entry">Mika에서 ChatGPT Skydive 사용</string>
+    <string name="skydive_entry_new">신규</string>
 </resources>
