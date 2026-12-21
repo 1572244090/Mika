@@ -226,7 +226,7 @@ AI 电话能力在 `core/calls/`(§19([calls.md](calls.md)))。
 
 ### ChatGPT Skydive
 
-用户自己的 ChatGPT 账号(Plus 及以上)接 OpenAI 的实时操作模型 Skydive:画面经 WebRTC 推过去,它回桌面鼠标键盘指令,Mika 换成触屏执行。Skydive 没有开放给第三方的接口,登录借用 Codex CLI 的公开 OAuth client(回调固定 `http://localhost:1455/auth/callback`),请求头按 OpenAI 自己的 macOS 客户端写,随时可能失效;默认没有,用户登录了才有。
+用户自己的 ChatGPT 账号(不按套餐拦,能不能用、额度多少以 ChatGPT 回的为准;被拒 403 时页面给「重新连接」和「换一个账号」)接 OpenAI 的实时操作模型 Skydive:画面经 WebRTC 推过去,它回桌面鼠标键盘指令,Mika 换成触屏执行。Skydive 没有开放给第三方的接口,登录借用 Codex CLI 的公开 OAuth client(回调固定 `http://localhost:1455/auth/callback`),请求头按 OpenAI 自己的 macOS 客户端写,随时可能失效;默认没有,用户登录了才有。
 
 - 协议、指令换算、会话:`core/cap/phone/skydive/`(`SkydiveProtocol` 消息格式,`SkydiveDriver` 鼠标语义换触屏,`SkydiveSession` 任务里的一次性会话,`SkydiveLive` 实时操控页的常驻会话,`SkydiveSignIn` 登录与刷新)。
 - 安卓一侧:`app/cap/phone/skydive/`。`SkydiveWebRtc` 用 libwebrtc 推 H.264(编码器按 `org.webrtc.AnyH264EncoderFactory` 挑手机上有的 AVC 编码器,硬件优先;原生库只带 arm64-v8a,别的架构不提供 Skydive);`SkydiveStage` 是实时操控页自己的虚拟屏,指令和用户触摸都由内置助手直接注入,不走任务那套核实;令牌加密存在 `settings/SkydiveAccountStore`。
