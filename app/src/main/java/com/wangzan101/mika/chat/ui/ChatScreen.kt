@@ -143,6 +143,8 @@ fun ChatScreen(
     openDeskRun: (taskId: String, phase: com.wangzan101.mika.core.frontdesk.DeskTaskPhase) -> Unit = { _, _ -> },
     /** 右上角 ⋯ 里的「通话设置」。 */
     openCallSettings: () -> Unit = {},
+    /** 右上角 ⋯ 里的「Skydive 实时操控」;为 null 时不显示。 */
+    onSkydive: (() -> Unit)? = null,
 ) {
     val recommendationStore = recommendations
         ?: (LocalContext.current.applicationContext as? MikaApp)?.recommendedTasks
@@ -521,6 +523,7 @@ fun ChatScreen(
                                 onRecords = { showRecords = true },
                                 onTasks = { showTasks = true },
                                 onCallSettings = openCallSettings,
+                                onSkydive = onSkydive,
                                 onExport = { showExport = true }.takeIf { ui.conversationId != null && ui.exchanges.isNotEmpty() },
                                 bare = true,
                             )
