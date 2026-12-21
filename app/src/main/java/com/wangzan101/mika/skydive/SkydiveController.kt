@@ -97,12 +97,13 @@ internal object SkydiveController {
 
     fun account(context: Context) = SkydiveAccountStore.get(context).account
 
-    /** 进页面:没登录先登录,登录了就开屏、连上。 */
-    fun enter(context: Context) {
+    /** 进页面:没登录先登录;手机操作从没设置过([phoneReady] 为假)直接说没设置好;否则开屏、连上。 */
+    fun enter(context: Context, phoneReady: Boolean = true) {
         val app = context.applicationContext
         if (signingIn?.isActive == true) return
         if (SkydiveAccountStore.get(app).account.value == null) { _phase.value = Phase.SignIn; return }
         if (_live.value?.state?.value.let { it != null && it !is SkydiveLive.State.Ended }) return
+        if (!phoneReady && _stage.value == null) { _phase.value = Phase.NoPhone; return }
         connect(app)
     }
 

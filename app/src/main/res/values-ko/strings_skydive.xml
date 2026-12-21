@@ -62,4 +62,5 @@
     <string name="skydive_signin_retry">다시 시도</string>
     <string name="skydive_entry">Mika에서 ChatGPT Skydive 사용</string>
     <string name="skydive_entry_new">신규</string>
+    <string name="skydive_phone_setup">휴대전화 제어 설정</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.wangzan101.mika.skydive.ui
 
+import com.wangzan101.mika.core.device.shell.BuiltinShellStatus
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.BackHandler
@@ -109,14 +110,22 @@ import kotlin.math.roundToInt
  * 一会儿没动静、Mika 退到后台也自动暂停(后者回来自动续上)。不进聊天记录;没登录时整页只做登录。
  */
 @Composable
-fun SkydiveScreen(onBack: () -> Unit) {
+fun SkydiveScreen(
+    onBack: () -> Unit,
+    /** 内置助手此刻的状态:从没配对过就不用干等,弄好(变成 Running)时自动再连。 */
+    phoneHelper: BuiltinShellStatus = BuiltinShellStatus.Running,
+    /** 「手机操作没设置好」页上的按钮:去和对话页同一个手机操作引导 / 修复。 */
+    onPhoneSetup: () -> Unit = {},
+) {
     val context = LocalContext.current
     val c = MikaTheme.colors
     val phase by SkydiveController.phase.collectAsState()
     var menu by remember { mutableStateOf(false) }
     // 全屏:虚拟屏铺满整页,顶部只留一条半透明胶囊
     var full by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { SkydiveController.enter(context) }
+    LaunchedEffect(Unit) { SkydiveController.enter(context, phoneReady = phoneHelper !is BuiltinShellStatus.NotPaired) }
+    // 去设置里弄好手机操作回来(或在别处连上了),还停在「没设置好」就自动再连,不用退出重进
+    LaunchedEffect(phoneHelper) { if (phoneHelper == BuiltinShellStatus.Running && SkydiveController.phase.value == Phase.NoPhone) SkydiveController.connect(context) }
     // 离开 Mika(回桌面、切到别的 App)就暂停,回来自动续上:连着就在耗额度
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { SkydiveController.backgrounded() }
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_START) { SkydiveController.foregrounded(context) }
@@ -128,7 +137,7 @@ fun SkydiveScreen(onBack: () -> Unit) {
     Box(Modifier.fillMaxSize().background(c.bg).statusBarsPadding().navigationBarsPadding().imePadding()) {
         when (phase) {
             Phase.SignIn, Phase.SigningIn, Phase.NoPlan -> SkydiveSignInPage(busy = phase == Phase.SigningIn, noPlan = phase == Phase.NoPlan)
-            Phase.NoPhone -> Empty(null, stringResource(R.string.skydive_no_phone), null) {}
+            Phase.NoPhone -> Empty(null, stringResource(R.string.skydive_no_phone), stringResource(R.string.skydive_phone_setup), onClick = onPhoneSetup)
             Phase.Unsupported -> Empty(null, stringResource(R.string.skydive_unsupported), null) {}
             Phase.Ended -> {
                 val problem by SkydiveController.problem.collectAsState()

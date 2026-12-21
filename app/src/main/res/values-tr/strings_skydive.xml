@@ -62,4 +62,5 @@
     <string name="skydive_signin_retry">Try again</string>
     <string name="skydive_entry">Use ChatGPT Skydive in Mika</string>
     <string name="skydive_entry_new">New</string>
+    <string name="skydive_phone_setup">Set up phone control</string>
 </resources>

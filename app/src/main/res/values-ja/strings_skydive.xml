@@ -62,4 +62,5 @@
     <string name="skydive_signin_retry">もう一度</string>
     <string name="skydive_entry">Mika で ChatGPT の Skydive を使う</string>
     <string name="skydive_entry_new">新着</string>
+    <string name="skydive_phone_setup">スマホの操作を設定</string>
 </resources>
