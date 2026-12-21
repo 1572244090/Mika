@@ -74,8 +74,8 @@ import kotlinx.coroutines.launch
  * 按钮在底部拇指够得着的地方。整页黑白,只有小屏里的手指在动。
  * - [busy]:在浏览器里登录,按钮变浅灰加小转圈,下面一个「取消」;
  * - 上次没登成:按钮下一行红字说原因,按钮变「再试一次」;
- * - [noPlan]:ChatGPT 拒绝了这个账号(403)。不当成套餐问题下结论:免费账号也可能有 Skydive 额度、额度也会变,
- *   所以主按钮是「重新连接」,「换一个账号」放在下面一行小字。
+ * - [noPlan]:ChatGPT 拒绝了这个账号(403)。文案写明目前只开放给 Pro 和 Business Premium 席位(Plus、Business Standard 会被拒),
+ *   OpenAI 放宽后可能就能用了,所以主按钮仍是「重新连接」,「换一个账号」放在下面一行小字。
  */
 @Composable
 internal fun SkydiveSignInPage(busy: Boolean, noPlan: Boolean) {
