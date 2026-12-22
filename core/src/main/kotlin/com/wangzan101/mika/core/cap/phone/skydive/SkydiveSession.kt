@@ -1,5 +1,6 @@
 package com.wangzan101.mika.core.cap.phone.skydive
 
+import com.wangzan101.mika.core.screen.uistate.ActionResult
 import com.wangzan101.mika.core.screen.uistate.ScreenPort
 
 /** 一次 Skydive 会话怎么结束的。 */
@@ -31,6 +32,8 @@ data class SkydiveOutcome(
     val error: String? = null,
     val sessionId: String? = null,
     val elapsedMs: Long = 0,
+    /** 启动前就绪手机屏失败(如 phone_unavailable);非空时 [SkydiveOperate] 按普通手机动作的不可用语义返回。 */
+    val screenFailure: ActionResult.Failed? = null,
 ) {
     companion object { const val MAX_LOG = 40 }
 }
@@ -53,7 +56,7 @@ class SkydiveSession(
         var failed = 0
         val said = StringBuilder()
         val conn = when (val c = SkydiveConnection.open(port, screen, model, url, now)) {
-            is Connected.Failed -> return SkydiveOutcome(c.end, emptyList(), 0, 0, error = c.detail, sessionId = c.sessionId, elapsedMs = now() - started)
+            is Connected.Failed -> return SkydiveOutcome(c.end, emptyList(), 0, 0, error = c.detail, sessionId = c.sessionId, elapsedMs = now() - started, screenFailure = c.screenFailure)
             is Connected.Ok -> c.connection
         }
         fun outcome(end: SkydiveEnd, error: String? = null) = SkydiveOutcome(

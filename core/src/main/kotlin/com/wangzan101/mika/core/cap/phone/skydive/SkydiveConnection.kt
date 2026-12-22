@@ -1,5 +1,6 @@
 package com.wangzan101.mika.core.cap.phone.skydive
 
+import com.wangzan101.mika.core.screen.uistate.ActionResult
 import com.wangzan101.mika.core.screen.uistate.ScreenPort
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.ClosedReceiveChannelException
@@ -20,7 +21,7 @@ internal sealed interface Inbound {
 
 internal sealed interface Connected {
     data class Ok(val connection: SkydiveConnection) : Connected
-    data class Failed(val end: SkydiveEnd, val detail: String?, val sessionId: String? = null) : Connected
+    data class Failed(val end: SkydiveEnd, val detail: String?, val sessionId: String? = null, val screenFailure: ActionResult.Failed? = null) : Connected
 }
 
 /**
@@ -104,7 +105,9 @@ internal class SkydiveConnection private constructor(
             var opened = false
             try {
                 val creds = port.credentials()
-                // 先读一次屏:手机屏还没建时建起来,也拿到屏幕大小
+                // 手机屏还没建时先建起来(任务第一步就用 Skydive 时会这样;peek 只看、不建),再读一次拿到屏幕大小
+                val ready = screen.ensureDisplay()
+                if (ready is ActionResult.Failed) return Connected.Failed(SkydiveEnd.Failed, ready.reason, screenFailure = ready)
                 val snap = screen.peek()
                 val l = port.open().also { link = it }
                 val ok = when (val h = skydiveHandshake(port, l, creds, model, url)) {
