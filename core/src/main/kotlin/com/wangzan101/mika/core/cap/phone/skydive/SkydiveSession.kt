@@ -23,7 +23,7 @@ enum class SkydiveEnd {
     Closed,
     /** 服务端报错(额度、参数……),见 [SkydiveOutcome.error]。 */
     Failed,
-    /** 403:这个账号的套餐用不了 Skydive。 */
+    /** 403:ChatGPT 不让这个账号用 Skydive(目前只开放给 Pro 和 Business Premium 席位)。 */
     NotEligible,
     /** 没登录或登录失效。 */
     SignInNeeded,
