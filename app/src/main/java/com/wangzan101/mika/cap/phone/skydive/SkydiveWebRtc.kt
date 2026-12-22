@@ -49,6 +49,8 @@ internal object SkydiveWebRtc {
     const val MAX_LONG_EDGE = 1280
     const val FPS = 15
     private const val ICE_GATHER_MS = 5_000L
+    /** WebRTC 一帧音频的时长。 */
+    private const val SILENT_FRAME_MS = 10L
 
     private var factory: PeerConnectionFactory? = null
     private var encoders: AnyH264EncoderFactory? = null
@@ -61,6 +63,12 @@ internal object SkydiveWebRtc {
     private fun factory(context: Context): PeerConnectionFactory = factory ?: run {
         PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(context.applicationContext).createInitializationOptions())
         val adm = JavaAudioDeviceModule.builder(context.applicationContext)
+            // 没开采集时(没录音权限、任务里不用麦克风)库的录音线程不等待、全速往发送队列塞静音帧,十来秒就把内存吃光闪退:
+            // 这里按一帧的时长(10ms)等一下。真在录音时 read 自己会等,不用管
+            .setAudioBufferCallback { _, _, _, _, bytesRead, captureTimeNs ->
+                if (bytesRead <= 0) Thread.sleep(SILENT_FRAME_MS)
+                captureTimeNs
+            }
             .setSamplesReadyCallback { s -> _micLevel.value = if (micOn) level(s.data) else 0f }
             // Skydive 说话的音量(放出来的声音),页面上圆钮跟着它跳
             .setPlaybackSamplesReadyCallback { s -> _speakLevel.value = level(s.data) }
@@ -68,7 +76,7 @@ internal object SkydiveWebRtc {
             .setUseHardwareAcousticEchoCanceler(true)
             .setUseHardwareNoiseSuppressor(true)
             .createAudioDeviceModule()
-        adm.setAudioRecordEnabled(false)
+        prepareSkydiveMicForOpen(false, adm::setAudioRecordEnabled, adm::setMicrophoneMute)
         adm.setSpeakerMute(true)
         this.adm = adm
         val enc = AnyH264EncoderFactory()
@@ -122,8 +130,12 @@ internal object SkydiveWebRtc {
         return (rms * 8).coerceIn(0.0, 1.0).toFloat()
     }
 
-    /** 麦克风开关(只对 mic=true 开的连接有用)。 */
-    fun setMicOn(on: Boolean) { micOn = on; if (!on) _micLevel.value = 0f; adm?.setMicrophoneMute(!on) }
+    /** 麦克风开关:开麦时一并启用底层录音采集再解除静音,关麦时先静音再停采集。 */
+    fun setMicOn(on: Boolean) {
+        micOn = on
+        if (!on) _micLevel.value = 0f
+        adm?.let { applySkydiveMicState(on, it::setAudioRecordEnabled, it::setMicrophoneMute) }
+    }
 
     /** 放不放出 Skydive 的声音。 */
     fun setSpeakerOn(on: Boolean) { adm?.setSpeakerMute(!on) }
@@ -138,18 +150,21 @@ internal object SkydiveWebRtc {
 
     /**
      * 开一路连接;收齐候选地址、拿到 offer 才返回。[frame] 给出缩到某个宽度的最新画面(调用方会 recycle)。
-     * [mic] 时麦克风接进音频轨(实时操控页;开始时静音,由 [setMicOn] 打开),否则音频轨一直没声。
+     * [mic] 为真时建连阶段允许初始化麦克风(先静音,连上后由 [setMicOn] 打开);
+     * 为假时不初始化 AudioRecord(无录音权限或任务模式),实时操控页在用户随后授权后可由 [setMicOn] 动态开启。
      */
     suspend fun open(context: Context, screenW: Int, screenH: Int, mic: Boolean = false, frame: (width: Int) -> Bitmap?): SkydiveLink {
         val f = factory(context)
-        adm?.setAudioRecordEnabled(mic)
-        adm?.setMicrophoneMute(true)
+        micOn = false
+        _micLevel.value = 0f
+        adm?.let { prepareSkydiveMicForOpen(mic, it::setAudioRecordEnabled, it::setMicrophoneMute) }
         val (vw, vh) = videoSize(screenW, screenH)
         return Link(f, vw, vh, frame).also {
             try {
                 it.start()
             } catch (t: Throwable) {
                 it.close()
+                adm?.let { a -> applySkydiveMicState(false, a::setAudioRecordEnabled, a::setMicrophoneMute) }
                 throw t
             }
         }
@@ -310,5 +325,33 @@ internal object SkydiveWebRtc {
                 override fun onSetFailure(e: String?) { c.resumeWithException(IllegalStateException("setDescription: $e")) }
             })
         }
+    }
+}
+
+/** 建连前准备底层录音状态:先静音,[recordEnabled] 为真才允许初始化 AudioRecord(无权限或任务模式为假)。 */
+internal fun prepareSkydiveMicForOpen(
+    recordEnabled: Boolean,
+    setRecordEnabled: (Boolean) -> Unit,
+    setMicrophoneMute: (Boolean) -> Unit,
+) {
+    setMicrophoneMute(true)
+    setRecordEnabled(recordEnabled)
+}
+
+/**
+ * 把麦克风开关落到 WebRTC 音频设备模块:
+ * 开麦先启底层采集再解除静音(即使建连时因无权限未启 AudioRecord,授权后也能动态拉起);关麦先静音再停采集。
+ */
+internal fun applySkydiveMicState(
+    on: Boolean,
+    setRecordEnabled: (Boolean) -> Unit,
+    setMicrophoneMute: (Boolean) -> Unit,
+) {
+    if (on) {
+        setRecordEnabled(true)
+        setMicrophoneMute(false)
+    } else {
+        setMicrophoneMute(true)
+        setRecordEnabled(false)
     }
 }
