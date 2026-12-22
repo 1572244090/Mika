@@ -240,7 +240,7 @@ internal class TextInput(private val screen: AndroidScreen) {
             null -> ActionResult.Failed(AndroidScreen.PASTE_UNAVAILABLE, AndroidScreen.HINT_PASTE_BLOCKED)
             AsciiTextKeys.NOT_SENT -> ActionResult.Failed("action_failed")
             else -> {
-                val result = screen.verified(relocatedTo = found.relocatedTo) { true }
+                val result = screen.verified(relocatedTo = found.relocatedTo) { GestureDelivery.COMPLETED }
                 if (cleared == AsciiTextKeys.UNCONFIRMED && result is ActionResult.Ok) result.copy(
                     verification = Verification.UNKNOWN,
                     hint = "The clear action did not confirm delivery. Read the field before trying again.",
@@ -556,7 +556,11 @@ internal class TextInput(private val screen: AndroidScreen) {
                     return@withClipboardText AsciiTextKeys.NOT_SENT
                 }
                 val point = GesturePacing.Point(bounds.centerX().toDouble(), bounds.centerY().toDouble(), 0)
-                if (!screen.injectStroke(listOf(point, point.copy(t = hold)))) return@withClipboardText AsciiTextKeys.NOT_SENT
+                when (screen.injectStroke(listOf(point, point.copy(t = hold)))) {
+                    GestureDelivery.NOT_SENT, GestureDelivery.BLOCKED -> return@withClipboardText AsciiTextKeys.NOT_SENT
+                    GestureDelivery.UNCONFIRMED -> return@withClipboardText AsciiTextKeys.UNCONFIRMED
+                    GestureDelivery.COMPLETED -> Unit
+                }
                 val deadline = SystemClock.uptimeMillis() + AndroidScreen.PASTE_MENU_WAIT_MS
                 var previous: AccessibilityNodeInfo? = null
                 var sawNewControl = false
@@ -576,7 +580,7 @@ internal class TextInput(private val screen: AndroidScreen) {
                         context.ensureActive()
                         // performAction=false 不能证明点击没落到菜单上;按不确定收尾,不补发别的输入。
                         screen.markEventClock()
-                        if (!paste.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return@withClipboardText AsciiTextKeys.UNCONFIRMED
+                        if (!paste.injectClick(screen.displayId)) return@withClipboardText AsciiTextKeys.UNCONFIRMED
                         Thread.sleep(AndroidScreen.PASTE_WAIT_MS)
                         return@withClipboardText AsciiTextKeys.DISPATCHED
                     }
@@ -622,7 +626,7 @@ internal class TextInput(private val screen: AndroidScreen) {
             verification = Verification.UNKNOWN,
             hint = "Delete did not confirm delivery. Check the field before trying to clear it again.",
         )
-        return UnseenField.cleared(screen.verified { true }, keyboardUp, atPoint)
+        return UnseenField.cleared(screen.verified { GestureDelivery.COMPLETED }, keyboardUp, atPoint)
     }
 
     internal fun ctrlKey(keyCode: Int): Int = screen.injectCtrlKey(keyCode)
