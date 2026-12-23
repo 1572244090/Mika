@@ -5,7 +5,6 @@ import com.wangzan101.mika.core.workspace.runCatchingLogged
 import com.wangzan101.mika.voice.cascade.CallUse
 import com.wangzan101.mika.voice.model.CallEngine
 import com.wangzan101.mika.voice.model.RealtimeSelectionController
-import com.wangzan101.mika.voice.model.VoiceErrorCategory
 import com.wangzan101.mika.voice.model.VoiceModelError
 import com.wangzan101.mika.voice.model.VoiceModelRef
 import kotlinx.coroutines.CancellationException
@@ -186,12 +185,7 @@ suspend fun CallRuntime.testVoiceProfile(id: String): CallActionResult = onMain 
             ok(CallMsg.VOICE_CONNECTED())
         } catch (error: Exception) {
             if (error is CancellationException) throw error
-            val reason = when ((error as? VoiceModelError)?.category) {
-                VoiceErrorCategory.AUTH_FAILED -> CallMsg.VOICE_AUTH_INVALID()
-                VoiceErrorCategory.RATE_LIMITED -> CallMsg.VOICE_RATE_LIMITED()
-                VoiceErrorCategory.TIMEOUT -> CallMsg.VOICE_TIMEOUT()
-                else -> CallMsg.VOICE_CONNECT_FAILED()
-            }
+            val reason = (error as? VoiceModelError)?.category?.let { voiceTestFailure(it) } ?: CallMsg.VOICE_CONNECT_FAILED()
             fail(reason)
         }
         return@onMain result
@@ -211,12 +205,7 @@ suspend fun CallRuntime.testVoiceProfile(id: String): CallActionResult = onMain 
         ok(CallMsg.VOICE_CONNECTED())
     } catch (error: Exception) {
         if (error is CancellationException) throw error
-        val reason = when ((error as? RealtimeException)?.kind) {
-            RealtimeException.Kind.AUTH -> CallMsg.VOICE_AUTH_INVALID()
-            RealtimeException.Kind.RATE_LIMITED -> CallMsg.VOICE_RATE_LIMITED()
-            RealtimeException.Kind.TIMEOUT -> CallMsg.VOICE_TIMEOUT()
-            else -> CallMsg.VOICE_CONNECT_FAILED()
-        }
+        val reason = (error as? RealtimeException)?.kind?.let { voiceTestFailure(it) } ?: CallMsg.VOICE_CONNECT_FAILED()
         fail(reason)
     }
 }

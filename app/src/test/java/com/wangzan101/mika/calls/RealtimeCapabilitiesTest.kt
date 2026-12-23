@@ -28,8 +28,8 @@ class RealtimeCapabilitiesTest {
         assertEquals(RealtimeCapabilities(cue = true, context = true, verbatimSpeech = true), dialogue(RealtimeProtocol.OpenAiRealtime).capabilities)
         // 只有照念的文字输入
         assertEquals(RealtimeCapabilities(verbatimSpeech = true), dialogue(RealtimeProtocol.VolcDuplex).capabilities)
-        // 文字只能当成用户说的话
-        assertEquals(RealtimeCapabilities(), GeminiLiveSession("model", "Kore", "", emptyList()).capabilities)
+        // 文字只能当成用户说的话:提示走它,模型用自己的话回;没有照念和背景输入
+        assertEquals(RealtimeCapabilities(cue = true), GeminiLiveSession("model", "Kore", "", emptyList()).capabilities)
         // 标准通话:提示记进思考模型的历史,由它回一轮
         assertTrue(CascadeVoiceSession.CAPABILITIES.cue)
         assertFalse(CascadeVoiceSession.CAPABILITIES.context)

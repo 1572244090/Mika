@@ -153,7 +153,8 @@ sendGreeting = true
 > {"realtimeInput":{"text":"打字"}}
 sendUserText = true
 sendNotice = false
-sendCue = false
+> {"realtimeInput":{"text":"提示"}}
+sendCue = true
 sendContext = false
 recv {"serverContent":{"modelTurn":{"parts":[{"inlineData":{"mimeType":"audio/pcm;rate=24000","data":"AAECAwQFBgc="}}]},"outputTranscription":{"text":"好"}}}
 < AssistantAudioStarted

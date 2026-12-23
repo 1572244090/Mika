@@ -16,6 +16,7 @@ import com.wangzan101.mika.core.screen.uistate.TextField
 import com.wangzan101.mika.core.screen.uistate.typeAndVerify
 import com.wangzan101.mika.core.screen.uistate.UnseenField
 import com.wangzan101.mika.core.screen.uistate.normalize
+import com.wangzan101.mika.core.screen.uistate.normText
 import com.wangzan101.mika.cap.phone.shell.AsciiTextKeys
 import com.wangzan101.mika.shell.shellCall
 import kotlinx.coroutines.Dispatchers
@@ -226,10 +227,7 @@ internal class TextInput(private val screen: AndroidScreen) {
                 if (editor.secret) return CommitAttempt.Done(Verification.UNKNOWN)
                 settleWritten()
                 val actual = editor.read() ?: return CommitAttempt.Done(Verification.UNKNOWN)
-                val verification = if (actual.filterNot { it.isWhitespace() } == text.filterNot { it.isWhitespace() }) {
-                    Verification.MATCH
-                } else Verification.MISMATCH
-                CommitAttempt.Done(verification)
+                CommitAttempt.Done(commitReadback(actual, text))
             }
         }
     }
@@ -692,3 +690,7 @@ internal class TextInput(private val screen: AndroidScreen) {
         return Rect().also(w::getBoundsInScreen).takeUnless { it.isEmpty }
     }
 }
+
+/** 输入法通道一次提交后的读回核对:和 [typeAndVerify] 同一种归一(去空白、全角半角统一),输入框或输入法把字转成全角不算打错。 */
+internal fun commitReadback(actual: String, text: String): Verification =
+    if (normText(actual) == normText(text)) Verification.MATCH else Verification.MISMATCH
